@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 interface Props {
   property: Property;
+  API_BASE_URL: string;
 }
 
 const PropertyCard: React.FC<Props> = ({ property  , API_BASE_URL}) => {

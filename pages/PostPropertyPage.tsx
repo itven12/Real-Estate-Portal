@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { generatePropertyDescription } from "../services/geminiService";
 import { CITIES, AMENITIES_LIST } from "../constants";
 import { Sparkles, Upload, Loader2 } from "lucide-react";
+import homeHubLogoBlue from '../images/home_hub_logo_blue.jpg';
 
 interface Props {
   API_BASE_URL: string;
@@ -118,6 +119,7 @@ const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL }) => {
     <div className="min-h-screen bg-slate-50 py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-xl shadow-md p-8 border border-slate-100">
+          <img src={homeHubLogoBlue} alt="HomeHub Logo" className="h-11 w-auto mb-4" />
           <h1 className="text-2xl font-bold text-slate-900 mb-6">
             Post a Property
           </h1>

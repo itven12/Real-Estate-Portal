@@ -22,10 +22,13 @@ const Navbar: React.FC = () => {
                 Home
               </Link>
               <Link to="/search" className={`inline-flex items-center px-1 pt-1 border-b-2 border-transparent ${isActive('/search')}`}>
-                Properties
+                Buy Properties
               </Link>
               <Link to="/post" className={`inline-flex items-center px-1 pt-1 border-b-2 border-transparent ${isActive('/post')}`}>
-                Sell/Rent
+                Sell Properties
+              </Link>
+              <Link to="/post" className={`inline-flex items-center px-1 pt-1 border-b-2 border-transparent ${isActive('/post')}`}>
+                Rent Properties
               </Link>
               <Link to="/admin" className={`inline-flex items-center px-1 pt-1 border-b-2 border-transparent ${isActive('/admin')}`}>
                 Admin
