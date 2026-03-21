@@ -21,7 +21,8 @@ const App: React.FC = () => {
             <Route path="/" element={<HomePage API_BASE_URL={API_BASE_URL} />} />
             <Route path="/search" element={<SearchPage API_BASE_URL={API_BASE_URL} />} />
             <Route path="/property/:id" element={<PropertyDetailsPage API_BASE_URL={API_BASE_URL} />} />
-            <Route path="/post" element={<PostPropertyPage API_BASE_URL={API_BASE_URL} />} />
+            <Route path="/post" element={<PostPropertyPage API_BASE_URL={API_BASE_URL} postType = {"S"} />} />
+            <Route path="/rent" element={<PostPropertyPage API_BASE_URL={API_BASE_URL} postType = {"R"} />} />
             <Route path="/admin" element={<AdminDashboardPage API_BASE_URL={API_BASE_URL} />} />
           </Routes>
         </main>

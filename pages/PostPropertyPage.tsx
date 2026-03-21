@@ -2,13 +2,14 @@ import React, { useState } from "react";
 import { generatePropertyDescription } from "../services/geminiService";
 import { CITIES, AMENITIES_LIST } from "../constants";
 import { Sparkles, Upload, Loader2 } from "lucide-react";
-import homeHubLogoBlue from '../images/home_hub_logo_blue.jpg';
+import homeHubLogoBlue from "../images/home_hub_logo_blue.jpg";
 
 interface Props {
   API_BASE_URL: string;
+  postType: "S" | "R";
 }
 
-const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL }) => {
+const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL, postType }) => {
   const [formData, setFormData] = useState({
     title: "",
     type: "Apartment",
@@ -18,7 +19,15 @@ const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL }) => {
     bedrooms: "2",
     description: "",
     amenities: [] as string[],
+    postType: postType,
   });
+
+
+  React.useEffect(()=> {
+    setFormData(prev => ({...prev, postType: postType}))
+  } ,  [postType])
+
+  console.log(postType);
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [images, setImages] = useState<File[]>([]);
@@ -26,7 +35,7 @@ const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL }) => {
   const handleInputChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -55,7 +64,7 @@ const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL }) => {
       formData.title,
       formData.type,
       formData.city,
-      features
+      features,
     );
 
     setFormData((prev) => ({ ...prev, description: desc }));
@@ -80,7 +89,7 @@ const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL }) => {
       fd.append("bedrooms", formData.bedrooms);
       fd.append("description", formData.description);
       fd.append("amenities", JSON.stringify(formData.amenities));
-
+      fd.append("userType", formData.postType);
       images.forEach((img) => {
         fd.append("photos", img);
       });
@@ -106,6 +115,7 @@ const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL }) => {
           bedrooms: "2",
           description: "",
           amenities: [],
+          postType: postType,
         });
       } else {
         alert("Failed to post property");
@@ -119,7 +129,11 @@ const PostPropertyPage: React.FC<Props> = ({ API_BASE_URL }) => {
     <div className="min-h-screen bg-slate-50 py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-xl shadow-md p-8 border border-slate-100">
-          <img src={homeHubLogoBlue} alt="HomeHub Logo" className="h-11 w-auto mb-4" />
+          <img
+            src={homeHubLogoBlue}
+            alt="HomeHub Logo"
+            className="h-11 w-auto mb-4"
+          />
           <h1 className="text-2xl font-bold text-slate-900 mb-6">
             Post a Property
           </h1>
